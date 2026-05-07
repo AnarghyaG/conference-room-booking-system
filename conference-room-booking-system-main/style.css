@@ -1,0 +1,140 @@
+/* Calendar Day Styles */
+.calendar-day {
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: 2px solid transparent;
+  width: 32px;
+  height: 32px;
+}
+.calendar-day:hover:not(.booked) {
+  background-color: #3b82f6;
+  color: white;
+  transform: scale(1.1);
+}
+.calendar-day.selected {
+  background-color: #2563eb;
+  color: white;
+  border-color: #1d4ed8;
+}
+.calendar-day.booked {
+  background-color: #ef4444;
+  color: white;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* make the placeholder/empty calendar cells visible and keyboard-friendly */
+.calendar-day:focus {
+  outline: 3px solid rgba(37,99,235,0.25);
+  outline-offset: 2px;
+}
+.calendar-day.h-8 {
+  min-height: 2rem;
+}
+
+/* Time Slot Styles */
+.time-slot {
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: 2px solid transparent;
+  background-color: #f3f4f6;
+}
+.time-slot:hover:not(.booked) {
+  background-color: #3b82f6;
+  color: white;
+  transform: scale(1.05);
+}
+.time-slot.selected {
+  background-color: #2563eb;
+  color: white;
+  border-color: #1d4ed8;
+  font-weight: bold;
+}
+.time-slot.booked {
+  background-color: #ef4444;
+  color: white;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.time-slot:focus {
+  outline: 3px solid rgba(37,99,235,0.25);
+  outline-offset: 2px;
+}
+
+/* Room Card Hover Effect */
+.room-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+.room-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Room Selection Button Styles */
+.select-room {
+    transition: all 0.2s ease;
+    cursor: pointer !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.select-room:hover:not(:disabled) {
+    background-color: #2563eb !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);
+}
+
+.select-room:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.select-room::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 100%);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.3s ease;
+}
+
+.select-room:active::after {
+    transform: translate(-50%, -50%) scale(2);
+}
+
+/* Room Feature Animation */
+.room-feature {
+  transition: all 0.3s ease;
+}
+.room-feature:hover {
+  transform: scale(1.1);
+  color: #3b82f6;
+}
+
+/* Confetti Animation */
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background-color: #f0f;
+  opacity: 0.8;
+  border-radius: 0;
+  z-index: 1000;
+  animation: fall linear forwards;
+}
+@keyframes fall {
+  to {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* Focus style for room select buttons */
+.select-room:focus {
+  outline: 3px solid rgba(37,99,235,0.25);
+  outline-offset: 2px;
+}

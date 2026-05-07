@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conference Room Booking Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <script>
+        window.addEventListener('load', function() {
+            console.log('[Booking System] Page fully loaded');
+        });
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <header class="bg-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-calendar-alt text-white text-2xl"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold text-gray-800">Conference Booker</h1>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="#" class="text-gray-600 hover:text-blue-600 transition-colors">Rooms</a>
+                    <a href="#" class="text-gray-600 hover:text-blue-600 transition-colors">My Bookings</a>
+                    <a href="#" class="text-gray-600 hover:text-blue-600 transition-colors">Help</a>
+                </nav>
+                <div class="flex items-center space-x-4">
+                    <button id="sign-in-btn" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                        <i class="fas fa-user mr-2"></i>Sign In
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        <div class="bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl p-8 mb-12 text-white">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl font-bold mb-4">Book Your Perfect Meeting Space</h2>
+                <p class="text-xl mb-8">State-of-the-art conference rooms equipped with the latest technology for your professional needs</p>
+                <div class="bg-white rounded-lg p-1 inline-flex">
+                    <input type="text" placeholder="Search for rooms, locations..." class="flex-1 px-4 py-2 text-gray-800 focus:outline-none">
+                    <button class="bg-blue-600 text-white px-6 py-2 rounded-lg">
+                        <i class="fas fa-search mr-2"></i>Search
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+            <div class="lg:col-span-2">
+                <h3 class="text-2xl font-bold mb-6 text-gray-800">Available Conference Rooms</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden room-card transition-all duration-300">
+                        <div class="relative">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/89d02651-2aaa-4fc8-8ae4-05deefc115bd.png" alt="Modern executive boardroom" class="w-full h-48 object-cover">
+                            <div class="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm">Available</div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-semibold mb-2">Executive Suite</h4>
+                            <p class="text-gray-600 mb-4">Capacity: 12 people • Floor 15</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="room-feature bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">4K Display</span>
+                                <span class="room-feature bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Video Conf</span>
+                                <span class="room-feature bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Whiteboard</span>
+                            </div>
+                            <button class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition-colors select-room" data-room="Executive Suite">Select Room</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden room-card transition-all duration-300">
+                        <div class="relative">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1ab1617b-87e0-4e19-9635-90eb731a28a9.png" alt="Creative collaboration space" class="w-full h-48 object-cover">
+                            <div class="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm">Available</div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-semibold mb-2">Innovation Lab</h4>
+                            <p class="text-gray-600 mb-4">Capacity: 8 people • Floor 8</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="room-feature bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">VR Ready</span>
+                                <span class="room-feature bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Smart Board</span>
+                                <span class="room-feature bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Brainstorm</span>
+                            </div>
+                            <button class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition-colors select-room" data-room="Innovation Lab">Select Room</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden room-card transition-all duration-300">
+                        <div class="relative">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9e9379f2-fbc9-4209-84a8-f5f3a611e0f7.png" alt="Intimate meeting room" class="w-full h-48 object-cover">
+                            <div class="absolute top-4 right-4 bg-yellow-500 text-white px-3 py-1 rounded-full text-sm">Limited</div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-semibold mb-2">Garden View Room</h4>
+                            <p class="text-gray-600 mb-4">Capacity: 6 people • Ground Floor</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="room-feature bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Natural Light</span>
+                                <span class="room-feature bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Soundproof</span>
+                                <span class="room-feature bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Coffee Bar</span>
+                            </div>
+                            <button class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition-colors select-room" data-room="Garden View Room">Select Room</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden room-card transition-all duration-300">
+                        <div class="relative">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e22aa60f-33cc-4d4c-8d65-9852c50dbc39.png" alt="Large auditorium" class="w-full h-48 object-cover">
+                            <div class="absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm">Booked</div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-semibold mb-2">Grand Auditorium</h4>
+                            <p class="text-gray-600 mb-4">Capacity: 50 people • Floor 3</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="room-feature bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Theater</span>
+                                <span class="room-feature bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Stage</span>
+                                <span class="room-feature bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">AV Studio</span>
+                            </div>
+                            <button class="w-full bg-gray-400 text-white py-2 rounded-lg cursor-not-allowed" disabled>Unavailable</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-6 sticky top-6 h-fit">
+                <h3 class="text-2xl font-bold mb-6 text-gray-800">Booking Details</h3>
+                <div class="mb-6 p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
+                    <h4 class="font-semibold text-gray-700">Selected Room:</h4>
+                    <p id="selected-room" class="text-2xl font-bold text-blue-600">None selected</p>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Select Date</label>
+                    <div class="bg-gray-100 p-4 rounded-lg">
+                        <div class="grid grid-cols-7 gap-2 text-center text-sm mb-2">
+                            <div class="font-semibold text-gray-600">Sun</div>
+                            <div class="font-semibold text-gray-600">Mon</div>
+                            <div class="font-semibold text-gray-600">Tue</div>
+                            <div class="font-semibold text-gray-600">Wed</div>
+                            <div class="font-semibold text-gray-600">Thu</div>
+                            <div class="font-semibold text-gray-600">Fri</div>
+                            <div class="font-semibold text-gray-600">Sat</div>
+                        </div>
+                        <div class="grid grid-cols-7 gap-2" id="calendar-days"></div>
+                    </div>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Available Time Slots</label>
+                    <div class="grid grid-cols-4 gap-2" id="time-slots"></div>
+                </div>
+                <form id="booking-form" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Meeting Title</label>
+                        <input type="text" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="e.g., Project Kickoff Meeting">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Number of Attendees</label>
+                        <input type="number" min="1" max="50" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter number of people">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Additional Requirements</label>
+                        <textarea class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" rows="3" placeholder="Special equipment, catering, etc."></textarea>
+                    </div>
+
+                    <div class="border-t border-gray-200 pt-4 mt-4">
+                        <h4 class="text-lg font-semibold mb-4 text-gray-800">Payment Details</h4>
+                        <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-gray-600">Room Rate</span>
+                                <span class="font-semibold" id="room-rate">$0.00</span>
+                            </div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-gray-600">Duration</span>
+                                <span class="font-semibold" id="duration-cost">$0.00</span>
+                            </div>
+                            <div class="flex justify-between items-center pt-2 border-t border-gray-200">
+                                <span class="text-gray-700 font-medium">Total</span>
+                                <span class="text-lg font-bold text-blue-600" id="total-cost">$0.00</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="col-span-2">
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Card Number</label>
+                                    <input type="text" id="card-number" required pattern="[0-9]{16}" maxlength="16"
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                        placeholder="1234 5678 9012 3456">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Expiry Date</label>
+                                    <input type="text" id="card-expiry" required pattern="(0[1-9]|1[0-2])\/([0-9]{2})" maxlength="5"
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                        placeholder="MM/YY">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">CVV</label>
+                                    <input type="text" id="card-cvv" required pattern="[0-9]{3,4}" maxlength="4"
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                        placeholder="123">
+                                </div>
+                                <div class="col-span-2">
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Cardholder Name</label>
+                                    <input type="text" id="card-name" required
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                        placeholder="John Doe">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed mt-6" disabled>
+                        <span class="flex items-center justify-center">
+                            <i class="fas fa-lock mr-2"></i>
+                            Confirm & Pay
+                        </span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-12">
+            <h3 class="text-2xl font-bold mb-6 text-gray-800">Your Upcoming Bookings</h3>
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead>
+                        <tr class="bg-gray-50">
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Room</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date & Time</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Duration</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Attendees</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap">Executive Suite</td>
+                            <td class="px-6 py-4 whitespace-nowrap">Tomorrow, 10:00 AM</td>
+                            <td class="px-6 py-4 whitespace-nowrap">2 hours</td>
+                            <td class="px-6 py-4 whitespace-nowrap">8</td>
+                            <td class="px-6 py-4 whitespace-nowrap"><span class="px-2 py-1 bg-green-100 text-green-800 rounded-full text-xs">Confirmed</span></td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap">Innovation Lab</td>
+                            <td class="px-6 py-4 whitespace-nowrap">Next Monday, 2:00 PM</td>
+                            <td class="px-6 py-4 whitespace-nowrap">3 hours</td>
+                            <td class="px-6 py-4 whitespace-nowrap">6</td>
+                            <td class="px-6 py-4 whitespace-nowrap"><span class="px-2 py-1 bg-yellow-100 text-yellow-800 rounded-full text-xs">Pending</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Conference Booker</h4>
+                    <p class="text-gray-400">Simplifying your meeting room booking experience with advanced technology and excellent service.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">All Rooms</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Pricing</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">FAQs</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Booking Guidelines</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Technical Support</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Feedback</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact</h4>
+                    <div class="space-y-2 text-gray-400">
+                        <p><i class="fas fa-map-marker-alt mr-2"></i> 123 Business Park, Tech City</p>
+                        <p><i class="fas fa-phone mr-2"></i> +1 (555) 123-4567</p>
+                        <p><i class="fas fa-envelope mr-2"></i> help@conferencebooker.com</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-gray-700 text-center text-gray-400">
+                &copy; 2023 Conference Booker. All rights reserved.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
